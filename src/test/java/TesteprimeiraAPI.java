@@ -56,7 +56,7 @@ public class TesteprimeiraAPI {
         String msgResponseBody = "O numero 2 é par";
 
         RestAssured.given()
-                .queryParam("numero",3)
+                .queryParam("numero",2)
                 .log().all()
                 .when()
                 .get(url)
@@ -89,16 +89,21 @@ public class TesteprimeiraAPI {
     }
 
     @Test
-    public void V5_testeComSucessoPrimeiraAPIV1() {
+    public void V5_testeCPF() {
         String url = "http://localhost:8080/exercicios/validarCpf";
+
+        String cpf = "65672436005";
+
         RestAssured.given()
+                .queryParam("cpf",cpf)
                 .log().all()
-                .queryParam("palavra","teste")
                 .when()
                 .get(url)
                 .then()
                 .log().all()
                 .assertThat()
-                .statusCode(200);
+                .statusCode(200)
+                .body(Matchers.equalTo("CPF Valido"));
     }
+
 }
