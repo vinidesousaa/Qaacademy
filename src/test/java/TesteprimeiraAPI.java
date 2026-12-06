@@ -36,16 +36,19 @@ public class TesteprimeiraAPI {
 
     @Test
     public void V2_testeComSucessoPrimeiraAPIV2() {
-        String url = "http://localhost:8080/api/primeiraApiV2/teste2";
+
+        String textPathParam = "teste2";
+        String url = "http://localhost:8080/api/primeiraApiV2/"+textPathParam;
+
         RestAssured.given()
                 .log().all()
-                .queryParam("palavra","teste")
                 .when()
                 .get(url)
                 .then()
                 .log().all()
                 .assertThat()
-                .statusCode(200);
+                .statusCode(200)
+                .body(Matchers.containsString(textPathParam));
     }
     @Test
     public void V3_testeComSucessoPrimeiraAPIparouimpar() {
