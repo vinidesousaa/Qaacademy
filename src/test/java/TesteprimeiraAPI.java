@@ -51,7 +51,7 @@ public class TesteprimeiraAPI {
                 .body(Matchers.containsString(textPathParam));
     }
     @Test
-    public void V3_testeComSucessoPrimeiraAPIparouimpar() {
+    public void V3_testeParouimpar() {
         String url = "http://localhost:8080/exercicios/parOuImpar";
         String msgResponseBody = "O numero 2 é par";
 
@@ -66,19 +66,28 @@ public class TesteprimeiraAPI {
                 .statusCode(200)
                 .body(Matchers.containsString(msgResponseBody));
     }
+
     @Test
-    public void V4_testeComSucessoPrimeiraAPIV1() {
-        String url = "http://localhost:8080/exercicios/calculaSalario/";
+    public void V4_testeCalcularSalario() {
+
+        String pathParamSalario = "3000";
+        String url = "http://localhost:8080/exercicios/calculaSalario/"+pathParamSalario;
+
+
         RestAssured.given()
                 .log().all()
-                .queryParam("palavra","teste")
                 .when()
                 .get(url)
                 .then()
                 .log().all()
                 .assertThat()
-                .statusCode(200);
+                .statusCode(200)
+                .body(Matchers.containsString("Salario bruto = 3000.0"))
+                .body(Matchers.containsString("Salario liquido = 2050.6516"))
+                .body(Matchers.containsString("INSS =  854.1484000000002"))
+                .body(Matchers.containsString("Imposto de Renda = 95.19999999999999"));
     }
+
     @Test
     public void V5_testeComSucessoPrimeiraAPIV1() {
         String url = "http://localhost:8080/exercicios/validarCpf";
