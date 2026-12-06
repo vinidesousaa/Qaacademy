@@ -1,4 +1,5 @@
 import io.restassured.RestAssured;
+import org.hamcrest.Matchers;
 import org.junit.jupiter.api.Test;
 
 public class TesteprimeiraAPI {
@@ -8,6 +9,76 @@ public class TesteprimeiraAPI {
         String url = "http://localhost:8080/api/primeiraApi";
         RestAssured.given()
                 .log().all()
+                .when()
+                .get(url)
+                .then()
+                .log().all()
+                .assertThat()
+                .statusCode(200);
+    }
+
+    @Test
+    public void V1_testeComSucessoPrimeiraAPIV1() {
+
+        String url = "http://localhost:8080/api/primeiraApiV1";
+        String textoQueryParam = "teste";
+        RestAssured.given()
+                .queryParam("palavra",textoQueryParam)
+                .log().all()
+                .when()
+                .get(url)
+                .then()
+                .log().all()
+                .assertThat()
+                .statusCode(200)
+                .body(Matchers.containsString(textoQueryParam));
+    }
+
+    @Test
+    public void V2_testeComSucessoPrimeiraAPIV2() {
+        String url = "http://localhost:8080/api/primeiraApiV2/teste2";
+        RestAssured.given()
+                .log().all()
+                .queryParam("palavra","teste")
+                .when()
+                .get(url)
+                .then()
+                .log().all()
+                .assertThat()
+                .statusCode(200);
+    }
+    @Test
+    public void V3_testeComSucessoPrimeiraAPIparouimpar() {
+        String url = "http://localhost:8080/exercicios/parOuImpar";
+        RestAssured.given()
+                .log().all()
+                .queryParam("palavra","teste")
+                .when()
+                .get(url)
+                .then()
+                .log().all()
+                .assertThat()
+                .statusCode(200);
+    }
+    @Test
+    public void V4_testeComSucessoPrimeiraAPIV1() {
+        String url = "http://localhost:8080/exercicios/calculaSalario/";
+        RestAssured.given()
+                .log().all()
+                .queryParam("palavra","teste")
+                .when()
+                .get(url)
+                .then()
+                .log().all()
+                .assertThat()
+                .statusCode(200);
+    }
+    @Test
+    public void V5_testeComSucessoPrimeiraAPIV1() {
+        String url = "http://localhost:8080/exercicios/validarCpf";
+        RestAssured.given()
+                .log().all()
+                .queryParam("palavra","teste")
                 .when()
                 .get(url)
                 .then()
