@@ -53,15 +53,18 @@ public class TesteprimeiraAPI {
     @Test
     public void V3_testeComSucessoPrimeiraAPIparouimpar() {
         String url = "http://localhost:8080/exercicios/parOuImpar";
+        String msgResponseBody = "O numero 2 é par";
+
         RestAssured.given()
+                .queryParam("numero",3)
                 .log().all()
-                .queryParam("palavra","teste")
                 .when()
                 .get(url)
                 .then()
                 .log().all()
                 .assertThat()
-                .statusCode(200);
+                .statusCode(200)
+                .body(Matchers.containsString(msgResponseBody));
     }
     @Test
     public void V4_testeComSucessoPrimeiraAPIV1() {
